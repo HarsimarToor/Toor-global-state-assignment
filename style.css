@@ -1,0 +1,151 @@
+    /* style.css - The "Award-Winning" Minimalist Look */
+
+    /* 1. Import a premium font (Inter) */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+    /* 2. Reset & Base Styles */
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background-color: #f5f5f7;
+        /* Soft grey background */
+        color: #1d1d1f;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    /* 3. The "Glass" Card Container */
+    .container {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+        /* Ultra-soft shadow */
+        width: 100%;
+        max-width: 400px;
+        /* Keeps it tight and readable */
+        text-align: center;
+        transition: transform 0.2s ease;
+    }
+
+    /* 4. Typography */
+    h2,
+    h1 {
+        font-weight: 600;
+        margin-bottom: 8px;
+        font-size: 24px;
+        color: #000;
+    }
+
+    h3 {
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #86868b;
+        margin-bottom: 15px;
+        margin-top: 20px;
+    }
+
+    p {
+        color: #6e6e73;
+        font-size: 14px;
+        margin-bottom: 24px;
+        line-height: 1.5;
+    }
+
+    a {
+        color: #0066cc;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s;
+    }
+
+    a:hover {
+        color: #004499;
+        text-decoration: underline;
+    }
+
+    /* 5. Forms & Inputs */
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        /* Spacing between inputs */
+    }
+
+    input {
+        padding: 14px 16px;
+        border: 1px solid #d2d2d7;
+        border-radius: 12px;
+        /* Smooth corners */
+        font-size: 16px;
+        background-color: #fbfbfd;
+        transition: all 0.2s ease;
+        outline: none;
+    }
+
+    input:focus {
+        border-color: #0066cc;
+        background-color: white;
+        box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.1);
+    }
+
+    /* 6. The "Call to Action" Button */
+    button {
+        background-color: #000;
+        /* Minimalist Black */
+        color: white;
+        border: none;
+        padding: 14px;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.1s, opacity 0.2s;
+    }
+
+    button:hover {
+        opacity: 0.8;
+    }
+
+    button:active {
+        transform: scale(0.98);
+        /* Satisfying "click" feel */
+    }
+
+    /* 7. Utilities for Home Page */
+    .user-details {
+        background: #f5f5f7;
+        border-radius: 12px;
+        padding: 15px;
+        text-align: left;
+        margin-bottom: 20px;
+    }
+
+    .user-details p {
+        margin: 5px 0;
+        font-size: 14px;
+        color: #1d1d1f;
+    }
+
+    .label {
+        font-weight: 600;
+        color: #86868b;
+        font-size: 12px;
+        display: block;
+        margin-bottom: 2px;
+    }
+
+    /* Logout Button variation */
+    #logoutBtn {
+        background-color: #ff3b30;
+        /* Apple Red */
+        width: 100%;
+    }
