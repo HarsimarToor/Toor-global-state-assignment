@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Simar's Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-page">
+  <div id="content" class="home-card" style="display: none;">
+    <span class="brand">Simar's Shop</span>
+    <h2>Hello, <span id="displayUsername">User</span>!</h2>
+    <p>You have successfully logged in.</p>
+
+    <div class="user-details">
+      <span class="label">Username</span>
+      <div class="data" id="profileUsername"></div>
+      <span class="label">Email Address</span>
+      <div class="data" id="profileEmail"></div>
+    </div>
+
+    <div class="home-actions">
+      <button class="shop-btn" onclick="window.location.href='index.html'">
+        🛍️ &nbsp;Go to Shop
+      </button>
+      <button id="logoutBtn" class="logout-btn">Sign Out</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { getCurrentUser, logout } from './auth.js';
+    const currentUser = getCurrentUser();
+    if (!currentUser) {
+      alert("Access Denied. Please log in.");
+      window.location.href = 'Login.html';
+    } else {
+      document.getElementById('content').style.display = 'block';
+      document.getElementById('displayUsername').textContent = currentUser.username;
+      document.getElementById('profileUsername').textContent = currentUser.username;
+      document.getElementById('profileEmail').textContent = currentUser.email;
+    }
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      logout();
+      window.location.href = 'Login.html';
+    });
+  </script>
+</body>
+</html>

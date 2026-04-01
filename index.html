@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — Simar's Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="shop-page">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a class="navbar-brand" href="index.html">Simar's Shop</a>
+    <div class="navbar-right">
+      <span class="navbar-user">Hi, <span id="navUsername">Guest</span></span>
+      <button class="cart-btn" id="cartToggleBtn">
+        🛒 Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <main class="shop-main">
+
+    <!-- Hero -->
+    <div class="shop-hero">
+      <div>
+        <h1><em>Shoes</em> for every step</h1>
+        <p>Curated footwear — discover your next pair.</p>
+      </div>
+      <span class="product-count" id="productCount"></span>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <span class="filter-label">Filter by Price</span>
+      <div class="price-filter-wrap">
+        <span class="price-display">₱0 — <span id="priceVal">100</span></span>
+        <input type="range" id="priceRange" min="0" max="100" value="100" step="1">
+      </div>
+      <button class="filter-reset" id="resetFilter">Reset</button>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid" id="productGrid">
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading products…</p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Cart Overlay -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="cart-close" id="cartClose">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span class="cart-total-label">Total</span>
+        <span class="cart-total-amount">₱<span id="cartTotal">0.00</span></span>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn" disabled>Checkout</button>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="checkoutModal">
+      <!-- filled by JS -->
+    </div>
+  </div>
+
+  <script type="module" src="shop.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up — Simar's Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+  <div class="container">
+    <span class="brand" style="font-family:'Playfair Display',serif;font-size:26px;font-style:italic;letter-spacing:2px;display:block;margin-bottom:16px;">Simar's Shop</span>
+    <h2>Create Account</h2>
+    <p>Sign up to get started with the app.</p>
+    <form id="signupForm">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="email" id="email" placeholder="Email address" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Sign Up</button>
+    </form>
+    <p style="margin-top: 24px; margin-bottom: 0;">
+      Already have an account? <a href="Login.html">Log in</a>
+    </p>
+  </div>
+  <script type="module">
+    import { signup } from './auth.js';
+    const form = document.getElementById('signupForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value;
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const result = signup(username, email, password);
+      if (result.success) {
+        alert(result.message);
+        window.location.href = 'Login.html';
+      } else {
+        alert(result.message);
+      }
+    });
+  </script>
+</body>
+</html>
