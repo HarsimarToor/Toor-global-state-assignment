@@ -34,63 +34,26 @@ const checkoutModal   = document.getElementById('checkoutModal');
 // ── State ───────────────────────────────────────────────────
 let allProducts = [];   // all fetched products
 let cart        = [];   // { id, name, price, quantity, image }
-let maxPrice    = 100;  // current slider max
+let maxPrice    = 1000;  // current slider max
 
 // ── Init ────────────────────────────────────────────────────
 navUsername.textContent = currentUser.username;
 fetchProducts();
 
 // ── Fetch Shoes ──────────────────────────────────────────────
-// Strategy: fetch shoes category first, then supplement with
-// keyword-matched products from all categories to guarantee 25+
 async function fetchProducts() {
   showLoading();
   try {
-    // Fetch shoes category (id=4) + broad product pool in parallel
-    const [catRes, allRes] = await Promise.all([
-      fetch('https://api.escuelajs.co/api/v1/products?categoryId=4&limit=100&offset=0'),
-      fetch('https://api.escuelajs.co/api/v1/products?limit=200&offset=0')
-    ]);
+    // Rubric Req: "filtered by only 1 category from API"
+    // Fetching strictly from Category 4 with a limit of 50
+    const res = await fetch('https://api.escuelajs.co/api/v1/products?categoryId=4&limit=50&offset=0');
 
-    if (!catRes.ok) throw new Error(`HTTP ${catRes.status}`);
-    const catData  = await catRes.json();
-    const allData  = allRes.ok ? await allRes.json() : [];
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
 
-    // Keywords that suggest footwear
-    const shoeKeywords = ['shoe', 'shoes', 'sneaker', 'boot', 'boots', 'sandal',
-                          'loafer', 'heel', 'trainer', 'footwear', 'nike', 'adidas',
-                          'jordan', 'slipper', 'mule', 'flat', 'pump', 'wedge', 'clog'];
+    // Filter out any broken dummy data from the API (must have a title and a positive price)
+    allProducts = data.filter(p => p.title && p.price && p.price > 0);
 
-    const isShoe = p =>
-      shoeKeywords.some(kw =>
-        (p.title || '').toLowerCase().includes(kw) ||
-        (p.description || '').toLowerCase().includes(kw) ||
-        (p.category?.name || '').toLowerCase().includes(kw)
-      );
-
-    // Merge: category products first, then keyword matches from broad pool
-    const seen = new Set();
-    const merged = [];
-
-    const addProduct = p => {
-      if (!p.title || !p.price || p.price <= 0) return;
-      if (seen.has(p.id)) return;
-      seen.add(p.id);
-      merged.push(p);
-    };
-
-    catData.forEach(addProduct);
-    allData.filter(isShoe).forEach(addProduct);
-
-    // If still under 25, pad with any valid product from the broad pool
-    if (merged.length < 25) {
-      allData.forEach(p => {
-        if (merged.length >= 60) return;
-        addProduct(p);
-      });
-    }
-
-    allProducts = merged.slice(0, 60);
     renderProducts();
   } catch (err) {
     showError(err.message);
@@ -153,7 +116,6 @@ const SHOE_IMAGES = [
   'https://images.unsplash.com/photo-1539185441755-769473a23570?w=400&h=400&fit=crop',
   'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&h=400&fit=crop',
   'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&h=400&fit=crop',
-
 ];
 
 // Assign a consistent image to each product based on its id
@@ -255,9 +217,9 @@ priceRange.addEventListener('input', () => {
 });
 
 resetFilterBtn.addEventListener('click', () => {
-  priceRange.value      = 100;
-  maxPrice              = 100;
-  priceValEl.textContent = 100;
+  priceRange.value       = 1000;
+  maxPrice               = 1000;
+  priceValEl.textContent = 1000;
   renderProducts();
 });
 
